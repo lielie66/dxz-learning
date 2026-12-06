@@ -9,10 +9,13 @@
   ],
   "scripts": {
     "dev:geo": "npm run dev -w @dxz/geo",
+    "dev:history": "npm run dev -w @dxz/history",
     "build:geo": "npm run build -w @dxz/geo && node scripts/copy-docs.mjs geo",
+    "build:history": "npm run build -w @dxz/history && node scripts/copy-docs.mjs history",
     "build:site": "node scripts/build-site.mjs",
-    "build": "npm run build:geo && npm run build:site",
+    "build": "npm run build:geo && npm run build:history && npm run build:site",
     "preview:geo": "npm run preview -w @dxz/geo",
+    "preview:history": "npm run preview -w @dxz/history",
     "lint": "oxlint",
     "release:geo": "powershell -ExecutionPolicy Bypass -File scripts/make-release.ps1"
   },

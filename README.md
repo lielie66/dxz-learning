@@ -10,6 +10,8 @@
 
 [English](README.en.md)
 
+> 历史学科已加入：`apps/history`（统编版七上第 3 单元 v0.1），构建产物 `docs/history/index.html`，说明见 [apps/history/README.md](apps/history/README.md)。
+
 ## 背景
 
 孩子刚上初一，经纬网、等高线这些抽象概念，用课本上的平面图讲不清。于是做了这个能转、能点、能拖、能练的工具：先让她看懂，再通过随机题和错题本反复练。

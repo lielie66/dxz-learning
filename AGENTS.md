@@ -16,12 +16,13 @@
 ## 1. 这个仓库是什么
 
 《带孝子爱学习》——面向七年级上学期的**纯前端、离线优先**复习工具。
-目前地理已上线，历史 / 生物待开发。
+目前地理已上线；历史第 3 单元（秦汉）已完成本地构建，生物待开发。
 
 - 无后端、无账号、无埋点
 - 每个学科构建成**单个 HTML 文件**，双击可用
 - 在线版：<https://dxz.flowzen.cn/>（落地页）
   - 地理：<https://dxz.flowzen.cn/geo/>
+  - 历史：本地构建 `docs/history/index.html`（待部署）
 - 离线包：GitHub Release `v0.1.0` / Gitee `release/geo-lab-offline.zip`
 
 ## 2. 仓库结构（monorepo · Phase 1 已完成）
@@ -29,18 +30,25 @@
 ```text
 dxz-learning/
 ├── apps/
-│   └── geo/                 地理应用（Vite + React + Three.js）
+│   ├── geo/                 地理应用（Vite + React + Three.js）
+│   │   ├── index.html
+│   │   ├── src/
+│   │   ├── vite.config.ts
+│   │   └── package.json     @dxz/geo
+│   └── history/             历史应用（Vite + React，复用 @dxz/core）
 │       ├── index.html
 │       ├── src/
+│       ├── SOURCES.md       史实核对记录
 │       ├── vite.config.ts
-│       └── package.json     @dxz/geo
+│       └── package.json     @dxz/history
 ├── packages/
 │   ├── core/                @dxz/core：通用类型、存储、错题本
 │   └── content/             @dxz/content：内容 schema 与校验
 ├── site/                    学科落地页源
 ├── docs/                    发布产物
 │   ├── index.html           落地页（构建生成）
-│   └── geo/index.html       地理单文件（构建生成）
+│   ├── geo/index.html       地理单文件（构建生成）
+│   └── history/index.html   历史单文件（构建生成）
 ├── scripts/
 │   ├── copy-docs.mjs        复制 apps/<subject>/dist → docs/<subject>/
 │   ├── build-site.mjs       复制 site/index.html → docs/index.html
@@ -70,7 +78,7 @@ dxz-learning/
 - 各学科的 scene registry 类型
 - 更细的 CSS 变量 / 主题系统
 
-历史/生物现在可以复用 core 的外壳、练习会话、错题本和随机工具；只写自己的 manifest / lessons / quiz / scenes。
+历史已经复用 core 的外壳、练习会话、错题本和随机工具；生物可以照同样方式接入，只写自己的 manifest / lessons / quiz / scenes。
 
 ## 3. 常用命令
 
@@ -79,10 +87,13 @@ dxz-learning/
 ```powershell
 npm ci                  # 首次安装（workspaces）
 npm run dev:geo         # 地理开发服务器
+npm run dev:history     # 历史开发服务器
 npm run build:geo       # 地理构建 → docs/geo/index.html
+npm run build:history   # 历史构建 → docs/history/index.html
 npm run build:site      # 落地页 → docs/index.html
-npm run build           # build:geo + build:site
+npm run build           # build:geo + build:history + build:site
 npm run preview:geo     # 预览地理 dist
+npm run preview:history # 预览历史 dist
 npm run lint            # oxlint（全仓库）
 
 # 重新生成离线包（需要 docs/geo/index.html 已更新）
@@ -106,6 +117,11 @@ npm run release:geo
 | `packages/core/src/{useQuizSession,useWrongBook,random}.ts` | 练习会话、错题本状态、洗牌/去重 |
 | `packages/core/src/{types,storage,wrongbook}.ts` | 类型、存储、错题本引擎 |
 | `apps/geo/src/geo.css` | 地理场景样式 |
+| `apps/history/src/App.tsx` | 历史应用：状态、场景切换、页面组合（外壳用 core） |
+| `apps/history/src/lessons.ts` | 历史第 3 单元 9–15 课 + 总结 |
+| `apps/history/src/quiz/` | 历史固定题库 + 出题器 |
+| `apps/history/src/scenes/` | 时间轴 / 措施树 / 丝路路线 |
+| `apps/history/SOURCES.md` | 史实来源与核对记录 |
 | `packages/content/src/*` | 学科 manifest / lesson / question schema、校验 |
 | `site/index.html` | 学科落地页 |
 | `docs/index.html` | 构建产物：落地页 |
@@ -144,7 +160,7 @@ npm run release:geo
 
 - [ ] `npm run build` 通过（地理 + 落地页）
 - [ ] `npm run lint` 没有新增 warning
-- [ ] 本地 `npx vite preview --outDir docs` 手动走一遍 `/` 和 `/geo/`
+- [ ] 本地 `npx vite preview --outDir docs` 手动走一遍 `/`、`/geo/`、`/history/`
 - [ ] 移动端 360px 宽不横向溢出
 - [ ] 没有把个人信息、试卷、密钥写进仓库
 - [ ] 更新 `HANDOFF.md` 的进度与下一步
