@@ -1,16 +1,21 @@
 import { MeasureTree } from "./MeasureTree";
 import { RouteMap } from "./RouteMap";
 import { Timeline } from "./Timeline";
-import { UNIT3_EVENTS } from "./specs";
-import type { HistoryScene } from "./types";
+import type { HistoryScene, TimelineEvent } from "./types";
 
-export function SceneView({ scene }: { scene: HistoryScene }) {
+export function SceneView({
+  scene,
+  events,
+}: {
+  scene: HistoryScene;
+  events: TimelineEvent[];
+}) {
   switch (scene.type) {
     case "timeline":
       return (
         <Timeline
-          key={scene.props.highlight ?? "all"}
-          events={UNIT3_EVENTS}
+          key={`${scene.props.highlight ?? "all"}-${events[0]?.id ?? "empty"}`}
+          events={events}
           {...scene.props}
         />
       );

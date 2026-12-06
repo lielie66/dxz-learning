@@ -80,6 +80,26 @@
   color: #b45309;
 }
 
+.scope-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.scope-row .lesson-chips {
+  flex: 1 1 auto;
+  margin-bottom: 10px;
+}
+
+.scope-label {
+  flex: 0 0 auto;
+  padding-top: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+}
+
 /* ---------- 时间轴 ---------- */
 .timeline,
 .measure-tree,
@@ -491,6 +511,8 @@
   .topbar {
     padding: 10px 12px;
     align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .brand-mark {

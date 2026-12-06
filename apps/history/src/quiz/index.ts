@@ -2,12 +2,16 @@ import { createShuffleBag } from "@dxz/core";
 import { BANK } from "./bank";
 import type { HistoryKind, HistoryQuestion } from "./types";
 
-export type HistoryScope = HistoryKind | "unit" | `lesson:${string}`;
+export type HistoryScope =
+  | HistoryKind
+  | "all"
+  | `unit:${string}`
+  | `lesson:${string}`;
 
 export const KIND_LABELS: Record<HistoryKind, string> = {
   chronology: "时间线 / 世纪年代",
   cause: "原因 / 目的",
-  measure: "措施 / 制度",
+  measure: "措施 / 制度 / 要点",
   figure: "人物 / 事件",
   impact: "影响 / 意义",
   material: "材料 / 启示",
@@ -31,8 +35,16 @@ function isLessonScope(scope: HistoryScope): scope is `lesson:${string}` {
   return scope.startsWith("lesson:");
 }
 
+function isUnitScope(scope: HistoryScope): scope is `unit:${string}` {
+  return scope.startsWith("unit:");
+}
+
 function poolFor(scope: HistoryScope): HistoryQuestion[] {
-  if (scope === "unit") return BANK;
+  if (scope === "all") return BANK;
+  if (isUnitScope(scope)) {
+    const unitId = scope.slice("unit:".length);
+    return BANK.filter((q) => q.unitId === unitId);
+  }
   if (isLessonScope(scope)) {
     const lessonId = scope.slice("lesson:".length);
     return BANK.filter((q) => q.lessonId === lessonId);
@@ -65,4 +77,8 @@ export function makeVariant(kind: HistoryKind): HistoryQuestion {
 
 export function questionsForLesson(lessonId: string): HistoryQuestion[] {
   return BANK.filter((q) => q.lessonId === lessonId);
+}
+
+export function questionsForUnit(unitId: string): HistoryQuestion[] {
+  return BANK.filter((q) => q.unitId === unitId);
 }

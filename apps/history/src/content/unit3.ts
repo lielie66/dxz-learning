@@ -19,30 +19,19 @@ import {
   TREE_WUDI_ECONOMY,
   TREE_WUDI_IDEOLOGY,
   TREE_WUDI_POLITICS,
-} from "./scenes/specs";
-import type { HistoryScene } from "./scenes/types";
+  UNIT3_EVENTS,
+} from "../scenes/specs";
+import type { HistoryUnit } from "./types";
 
-export type HistoryStep = {
-  title: string;
-  body: string;
-  bullets?: string[];
-  tip?: string;
-  scene: HistoryScene;
-};
-
-export type HistoryLesson = {
-  id: string;
-  /** 0 表示单元总结 */
-  no: number;
-  title: string;
-  subtitle: string;
-  steps: HistoryStep[];
-};
-
-export const UNIT3_TITLE = "第 3 单元 · 秦汉时期";
-export const UNIT3_SUBTITLE = "统一多民族封建国家的建立和巩固";
-
-export const UNIT3_LESSONS: HistoryLesson[] = [
+export const UNIT3: HistoryUnit = {
+  id: "u3",
+  no: 3,
+  title: "第 3 单元 · 秦汉时期",
+  subtitle: "统一多民族封建国家的建立和巩固",
+  shortTitle: "秦汉",
+  timeline: UNIT3_EVENTS,
+  defaultScene: TL_UNIT,
+  lessons: [
   {
     id: "l9",
     no: 9,
@@ -337,7 +326,7 @@ export const UNIT3_LESSONS: HistoryLesson[] = [
     ],
   },
   {
-    id: "review",
+    id: "u3-review",
     no: 0,
     title: "单元总结 · 秦汉时间轴",
     subtitle: "一条线串起秦、西汉、新、东汉",
@@ -355,4 +344,5 @@ export const UNIT3_LESSONS: HistoryLesson[] = [
       },
     ],
   },
-];
+  ],
+};

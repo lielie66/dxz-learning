@@ -21,6 +21,8 @@ export type TimelineScene = {
   props: {
     highlight?: string;
     title?: string;
+    /** 史前“距今”时间轴不需要世纪换算 */
+    showCenturyHelp?: boolean;
   };
 };
 

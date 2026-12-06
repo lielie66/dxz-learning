@@ -14,8 +14,8 @@ import {
   useWrongBook,
   type WrongItem,
 } from "@dxz/core";
-import { UNIT3_LESSONS, UNIT3_SUBTITLE, UNIT3_TITLE } from "./lessons";
-import { DEFAULT_SCENE_BY_LESSON, TL_UNIT } from "./scenes/specs";
+import { UNITS } from "./content";
+import { DEFAULT_SCENE_BY_LESSON } from "./scenes/specs";
 import { SceneView } from "./scenes/SceneView";
 import type { HistoryScene } from "./scenes/types";
 import {
@@ -24,6 +24,7 @@ import {
   makeQuestion,
   makeVariant,
   questionsForLesson,
+  questionsForUnit,
   type HistoryScope,
 } from "./quiz";
 import type { HistoryKind, HistoryQuestion } from "./quiz/types";
@@ -34,12 +35,14 @@ type Tab = "learn" | "practice" | "wrong";
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("learn");
+  const [unitIdx, setUnitIdx] = useState(0);
   const [lessonIdx, setLessonIdx] = useState(0);
   const [stepIdx, setStepIdx] = useState(0);
-
-  const lesson = UNIT3_LESSONS[lessonIdx];
-  const step = lesson.steps[stepIdx];
   const [quizScene, setQuizScene] = useState<HistoryScene | null>(null);
+
+  const unit = UNITS[unitIdx];
+  const lesson = unit.lessons[lessonIdx];
+  const step = lesson.steps[stepIdx];
 
   const wrong = useWrongBook<HistoryKind>(HISTORY_WRONG_KEY);
   const session = useQuizSession<HistoryQuestion, HistoryScope, HistoryKind>({
@@ -56,26 +59,48 @@ export default function App() {
     userAnswerOf: (question, index) => question.options[index],
     onWrong: (question, userAnswer) => wrong.add(wrongInput(question), userAnswer),
     onReview: (id, correct) => wrong.review(id, correct),
-    onQuestionChange: (question) =>
+    onQuestionChange: (question) => {
+      const questionUnit = UNITS.find((item) => item.id === question.unitId);
       setQuizScene(
-        question.scene ?? DEFAULT_SCENE_BY_LESSON[question.lessonId] ?? TL_UNIT
-      ),
+        question.scene ??
+          DEFAULT_SCENE_BY_LESSON[question.lessonId] ??
+          questionUnit?.defaultScene ??
+          unit.defaultScene
+      );
+    },
     onReviewComplete: () => setTab("wrong"),
-    initialScope: "unit",
+    initialScope: "all",
   });
-
-  const stageScene: HistoryScene =
-    tab === "learn" ? step.scene : tab === "wrong" ? TL_UNIT : quizScene ?? TL_UNIT;
 
   const quiz = session.quiz;
   const entry = session.entry;
   const chosen = session.chosen;
   const reviewItem = session.reviewItem;
 
+  const quizUnit = quiz ? UNITS.find((item) => item.id === quiz.unitId) : null;
+  const stageUnit = tab === "practice" && quizUnit ? quizUnit : unit;
+  const stageScene: HistoryScene =
+    tab === "learn"
+      ? step.scene
+      : tab === "wrong"
+        ? unit.defaultScene
+        : quizScene ?? stageUnit.defaultScene;
+
+  function goUnit(index: number) {
+    setUnitIdx(index);
+    setLessonIdx(0);
+    setStepIdx(0);
+    setTab("learn");
+    session.reset();
+    setQuizScene(null);
+  }
+
   function goLesson(index: number) {
     setLessonIdx(index);
     setStepIdx(0);
     setTab("learn");
+    session.reset();
+    setQuizScene(null);
   }
 
   function startPractice(scope: HistoryScope) {
@@ -103,7 +128,7 @@ export default function App() {
     <AppShell
       mark="史"
       title="历史时间轴"
-      subtitle={`统编版 · 七年级上册 · ${UNIT3_TITLE}`}
+      subtitle={`统编版 · 七年级上册 · ${stageUnit.title}`}
       pills={[{ text: "七年级上" }, { text: "2024 修订版", soft: true }]}
       stage={
         <div className="history-stage">
@@ -117,9 +142,9 @@ export default function App() {
               <span className="practice-cover-tag">{KIND_LABELS[quiz.kind]}</span>
             </div>
           ) : (
-            <SceneView scene={stageScene} />
+            <SceneView scene={stageScene} events={stageUnit.timeline} />
           )}
-          <p className="stage-foot">{UNIT3_SUBTITLE}</p>
+          <p className="stage-foot">{stageUnit.subtitle}</p>
         </div>
       }
       panel={
@@ -137,14 +162,29 @@ export default function App() {
           <div className="panel-body">
             {tab === "learn" && (
               <>
-                <LessonChips
-                  items={UNIT3_LESSONS.map((item) => ({
-                    id: item.id,
-                    label: item.no === 0 ? "总结" : `第 ${item.no} 课`,
-                  }))}
-                  activeIndex={lessonIdx}
-                  onSelect={goLesson}
-                />
+                <div className="scope-row">
+                  <span className="scope-label">单元</span>
+                  <LessonChips
+                    items={UNITS.map((item) => ({
+                      id: item.id,
+                      label: `第 ${item.no} 单元`,
+                    }))}
+                    activeIndex={unitIdx}
+                    onSelect={goUnit}
+                  />
+                </div>
+
+                <div className="scope-row">
+                  <span className="scope-label">课</span>
+                  <LessonChips
+                    items={unit.lessons.map((item) => ({
+                      id: item.id,
+                      label: item.no === 0 ? "总结" : `第 ${item.no} 课`,
+                    }))}
+                    activeIndex={lessonIdx}
+                    onSelect={goLesson}
+                  />
+                </div>
 
                 <LessonHead title={lesson.title} subtitle={lesson.subtitle} />
 
@@ -167,7 +207,9 @@ export default function App() {
                       setStepIdx(stepIdx + 1);
                     } else {
                       startPractice(
-                        lesson.no === 0 ? "unit" : `lesson:${lesson.id}`
+                        lesson.no === 0
+                          ? `unit:${unit.id}`
+                          : `lesson:${lesson.id}`
                       );
                     }
                   }}
@@ -180,13 +222,17 @@ export default function App() {
               <>
                 {!quiz && (
                   <StartScreen
-                    title="练一练 · 第 3 单元"
-                    description="题目按考点固定，洗牌出题；时间线、措施、材料题可以分开练。"
+                    title="练一练 · 七年级上"
+                    description="按单元、按课或按题型练；时间线、措施、材料可以分开练。"
                     quickButtons={[
                       {
                         label: "随机练 · 本单元",
-                        onClick: () => startPractice("unit"),
+                        onClick: () => startPractice(`unit:${unit.id}`),
                         primary: true,
+                      },
+                      {
+                        label: "随机练 · 全册",
+                        onClick: () => startPractice("all"),
                       },
                       {
                         label: "只练时间线 / 世纪年代",
@@ -203,17 +249,25 @@ export default function App() {
                     ]}
                     sections={[
                       {
-                        title: "按课练",
-                        items: UNIT3_LESSONS.filter((item) => item.no > 0).map(
-                          (item) => ({
+                        title: "按单元",
+                        items: UNITS.map((item) => ({
+                          id: item.id,
+                          label: `第 ${item.no} 单元 · ${item.shortTitle} · ${questionsForUnit(item.id).length} 题`,
+                          onClick: () => startPractice(`unit:${item.id}`),
+                        })),
+                      },
+                      {
+                        title: `按课 · ${unit.shortTitle}`,
+                        items: unit.lessons
+                          .filter((item) => item.no > 0)
+                          .map((item) => ({
                             id: item.id,
                             label: `第 ${item.no} 课 · ${questionsForLesson(item.id).length} 题`,
                             onClick: () => startPractice(`lesson:${item.id}`),
-                          })
-                        ),
+                          })),
                       },
                       {
-                        title: "按题型练",
+                        title: "按题型",
                         items: KIND_ORDER.map((kind) => ({
                           id: kind,
                           label: KIND_LABELS[kind],

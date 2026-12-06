@@ -5,7 +5,12 @@ type TimelineProps = TimelineScene["props"] & {
   events: TimelineEvent[];
 };
 
-export function Timeline({ events, highlight, title = "秦汉时间轴" }: TimelineProps) {
+export function Timeline({
+  events,
+  highlight,
+  title = "历史时间轴",
+  showCenturyHelp = true,
+}: TimelineProps) {
   const sorted = [...events].sort((a, b) => a.sort - b.sort);
   const [activeId, setActiveId] = useState<string | null>(
     highlight ?? sorted[0]?.id ?? null
@@ -43,13 +48,15 @@ export function Timeline({ events, highlight, title = "秦汉时间轴" }: Timel
         })}
       </ol>
 
-      <div className="century-help">
-        <b>世纪换算</b>
-        <span>前 221 年 → 公元前 3 世纪</span>
-        <span>25 年 → 1 世纪</span>
-        <span>184 年 → 2 世纪</span>
-        <em>公元前：百位数 + 1；公元后：百位数 + 1（整百除外）。</em>
-      </div>
+      {showCenturyHelp && (
+        <div className="century-help">
+          <b>世纪换算</b>
+          <span>前 221 年 → 公元前 3 世纪</span>
+          <span>25 年 → 1 世纪</span>
+          <span>184 年 → 2 世纪</span>
+          <em>公元前：百位数 + 1；公元后：百位数 + 1（整百除外）。</em>
+        </div>
+      )}
     </div>
   );
 }

@@ -13,7 +13,7 @@ export const manifest: SubjectManifest = {
   edition: "统编版（2024 年修订版）",
   region: "使用统编版的地区",
   examDate: "",
-  version: "0.1.0",
+  version: "0.2.0",
   chapters: [
     {
       id: "u1",
