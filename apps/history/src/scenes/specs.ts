@@ -894,6 +894,378 @@ export const TREE_LITERATURE: MeasureTreeScene = {
   },
 };
 
+/* ---------- 第 4 单元：三国两晋南北朝 ---------- */
+
+export const UNIT4_EVENTS: TimelineEvent[] = [
+  {
+    id: "u4-guandu",
+    year: "200 年",
+    sort: 200,
+    title: "官渡之战",
+    detail: "曹操以少胜多击败袁绍，为统一北方奠定基础。",
+    lessonId: "l16",
+  },
+  {
+    id: "u4-chibi",
+    year: "208 年",
+    sort: 208,
+    title: "赤壁之战",
+    detail: "孙刘联军用火攻大败曹操，为三国鼎立局面形成奠定基础。",
+    lessonId: "l16",
+  },
+  {
+    id: "u4-wei220",
+    year: "220 年",
+    sort: 220,
+    title: "曹丕称帝（魏）",
+    detail: "曹丕定都洛阳，国号魏。",
+    lessonId: "l16",
+  },
+  {
+    id: "u4-shu221",
+    year: "221 年",
+    sort: 221,
+    title: "刘备称帝（蜀汉）",
+    detail: "刘备定都成都，国号汉，史称蜀汉。",
+    lessonId: "l16",
+  },
+  {
+    id: "u4-wu229",
+    year: "229 年",
+    sort: 229,
+    title: "孙权称帝（吴）",
+    detail: "孙权定都建业，国号吴，三国鼎立局面形成。",
+    lessonId: "l16",
+  },
+  {
+    id: "u4-jin266",
+    year: "266 年",
+    sort: 266,
+    title: "西晋建立",
+    detail: "司马炎建立西晋，定都洛阳。",
+    lessonId: "l17",
+  },
+  {
+    id: "u4-unite280",
+    year: "280 年",
+    sort: 280,
+    title: "西晋统一全国",
+    detail: "西晋灭吴，结束三国分裂局面。",
+    lessonId: "l17",
+  },
+  {
+    id: "u4-xijin316",
+    year: "316 年",
+    sort: 316,
+    title: "西晋灭亡",
+    detail: "内迁匈奴人攻陷西晋都城，西晋灭亡。",
+    lessonId: "l17",
+  },
+  {
+    id: "u4-dongjin317",
+    year: "317 年",
+    sort: 317,
+    title: "东晋建立",
+    detail: "司马睿在建康重建晋王朝，史称东晋。",
+    lessonId: "l18",
+  },
+  {
+    id: "u4-feishui383",
+    year: "383 年",
+    sort: 383,
+    title: "淝水之战",
+    detail: "东晋以少胜多大败前秦，前秦很快瓦解。",
+    lessonId: "l19",
+  },
+  {
+    id: "u4-nanchao420",
+    year: "420 年",
+    sort: 420,
+    title: "南朝开始",
+    detail: "东晋灭亡，南方相继出现宋、齐、梁、陈四个朝代，统称南朝。",
+    lessonId: "l18",
+  },
+  {
+    id: "u4-beiwei439",
+    year: "439 年",
+    sort: 439,
+    title: "北魏统一北方",
+    detail: "鲜卑拓跋部建立的北魏统一北方，结束十六国分裂割据局面。",
+    lessonId: "l19",
+  },
+  {
+    id: "u4-xiaowen494",
+    year: "494 年",
+    sort: 494,
+    title: "孝文帝迁都洛阳",
+    detail: "北魏孝文帝迁都洛阳，推行说汉语、穿汉服、改汉姓、通婚等汉化措施。",
+    lessonId: "l19",
+  },
+  {
+    id: "u4-beizhou577",
+    year: "577 年",
+    sort: 577,
+    title: "北周统一北方",
+    detail: "北周灭北齐，北方重归统一，为隋朝统一全国打下基础。",
+    lessonId: "l19",
+  },
+];
+
+const U4_TIMELINE = "三国两晋南北朝时间轴";
+
+export const TL_U4_UNIT: TimelineScene = {
+  type: "timeline",
+  props: { title: U4_TIMELINE },
+};
+export const TL_U4_GUANDU: TimelineScene = {
+  type: "timeline",
+  props: { highlight: "u4-guandu", title: U4_TIMELINE },
+};
+export const TL_U4_CHIBI: TimelineScene = {
+  type: "timeline",
+  props: { highlight: "u4-chibi", title: U4_TIMELINE },
+};
+export const TL_U4_JIN: TimelineScene = {
+  type: "timeline",
+  props: { highlight: "u4-jin266", title: U4_TIMELINE },
+};
+export const TL_U4_XIJIN_END: TimelineScene = {
+  type: "timeline",
+  props: { highlight: "u4-xijin316", title: U4_TIMELINE },
+};
+export const TL_U4_DONGJIN: TimelineScene = {
+  type: "timeline",
+  props: { highlight: "u4-dongjin317", title: U4_TIMELINE },
+};
+export const TL_U4_FEISHUI: TimelineScene = {
+  type: "timeline",
+  props: { highlight: "u4-feishui383", title: U4_TIMELINE },
+};
+export const TL_U4_NANCHAO: TimelineScene = {
+  type: "timeline",
+  props: { highlight: "u4-nanchao420", title: U4_TIMELINE },
+};
+export const TL_U4_BEIWEI: TimelineScene = {
+  type: "timeline",
+  props: { highlight: "u4-beiwei439", title: U4_TIMELINE },
+};
+export const TL_U4_XIAOWEN: TimelineScene = {
+  type: "timeline",
+  props: { highlight: "u4-xiaowen494", title: U4_TIMELINE },
+};
+export const TL_U4_BEIZHOU: TimelineScene = {
+  type: "timeline",
+  props: { highlight: "u4-beizhou577", title: U4_TIMELINE },
+};
+
+export const TREE_GUANDU_CHIBI: MeasureTreeScene = {
+  type: "measureTree",
+  props: {
+    root: "官渡 vs 赤壁",
+    subtitle: "时间 · 双方 · 结果 · 影响",
+    branches: [
+      {
+        title: "官渡之战",
+        tone: "blue",
+        items: ["200 年", "曹操 vs 袁绍", "曹操以少胜多", "为统一北方奠定基础"],
+      },
+      {
+        title: "赤壁之战",
+        tone: "red",
+        items: ["208 年", "曹操 vs 孙刘联军", "孙刘联军火攻取胜", "为三国鼎立局面形成奠定基础"],
+      },
+    ],
+  },
+};
+
+export const TREE_THREE_KINGDOMS: MeasureTreeScene = {
+  type: "measureTree",
+  props: {
+    root: "三国鼎立",
+    subtitle: "魏 · 蜀 · 吴",
+    branches: [
+      {
+        title: "魏",
+        tone: "blue",
+        items: ["220 年", "曹丕称帝", "定都洛阳", "重视农业，兴修水利"],
+      },
+      {
+        title: "蜀汉",
+        tone: "green",
+        items: ["221 年", "刘备称帝", "定都成都", "诸葛亮治理，开发西南"],
+      },
+      {
+        title: "吴",
+        tone: "amber",
+        items: ["229 年", "孙权称帝", "定都建业", "开发江东，230 年卫温到夷洲"],
+      },
+    ],
+    footnote: "三国鼎立改变了天下分崩的局面，实现了局部统一。",
+  },
+};
+
+export const TREE_WEST_JIN: MeasureTreeScene = {
+  type: "measureTree",
+  props: {
+    root: "西晋",
+    subtitle: "建立 · 统一 · 内乱 · 灭亡",
+    branches: [
+      { title: "建立", tone: "blue", items: ["266 年", "司马炎", "定都洛阳"] },
+      { title: "统一", tone: "green", items: ["280 年灭吴", "结束三国分裂"] },
+      {
+        title: "内乱",
+        tone: "amber",
+        items: ["晋惠帝时八王之乱", "八个宗室亲王争权", "持续十几年", "由盛而衰的转折点"],
+      },
+      { title: "灭亡", tone: "red", items: ["316 年", "内迁匈奴人攻陷都城"] },
+    ],
+  },
+};
+
+export const TREE_NORTH_MIGRATION: MeasureTreeScene = {
+  type: "measureTree",
+  props: {
+    root: "北方各族内迁",
+    subtitle: "五胡 · 分布 · 影响",
+    branches: [
+      {
+        title: "五胡",
+        tone: "blue",
+        items: ["匈奴", "鲜卑", "羯", "氐", "羌"],
+      },
+      {
+        title: "分布",
+        tone: "green",
+        items: ["氐、羌迁入关中", "匈奴、羯迁到汾河流域", "鲜卑迁到辽河流域、河套、河西走廊"],
+      },
+      {
+        title: "影响",
+        tone: "amber",
+        items: ["西晋向内迁各族收重税、征兵派役", "激起反抗", "316 年西晋灭亡", "北方进入十六国时期"],
+      },
+    ],
+  },
+};
+
+export const TREE_JINAN: MeasureTreeScene = {
+  type: "measureTree",
+  props: {
+    root: "江南地区开发",
+    subtitle: "原因 · 表现 · 影响",
+    branches: [
+      {
+        title: "原因",
+        tone: "blue",
+        items: ["北方人口南迁，带来劳动力和技术", "江南自然条件优越", "社会秩序相对安定"],
+      },
+      {
+        title: "表现",
+        tone: "green",
+        items: ["开垦荒地、兴修水利", "育秧移栽、麦稻兼作、双季稻", "缫丝、织布、制瓷、冶铸、造船", "建康商业繁荣"],
+      },
+      {
+        title: "影响",
+        tone: "amber",
+        items: ["为经济重心南移奠定基础"],
+      },
+    ],
+  },
+};
+
+export const TREE_XIAOWEN: MeasureTreeScene = {
+  type: "measureTree",
+  props: {
+    root: "北魏孝文帝改革",
+    subtitle: "背景 · 措施 · 影响",
+    branches: [
+      {
+        title: "背景",
+        tone: "blue",
+        items: ["439 年北魏统一北方", "鲜卑拓跋部保持鲜卑习俗", "治理北方困难重重"],
+      },
+      {
+        title: "措施",
+        tone: "green",
+        items: ["494 年迁都洛阳", "朝廷上说汉语，禁用鲜卑语", "以汉服代替鲜卑服", "改鲜卑姓为汉姓", "鼓励鲜卑贵族与汉人通婚"],
+      },
+      {
+        title: "影响",
+        tone: "amber",
+        items: ["改善和巩固鲜卑与汉人的关系", "促进民族交融"],
+      },
+    ],
+  },
+};
+
+export const TREE_NORTH_DYNASTIES: MeasureTreeScene = {
+  type: "measureTree",
+  props: {
+    root: "北朝更替",
+    subtitle: "北魏 · 东魏西魏 · 北齐北周",
+    branches: [
+      { title: "北魏", tone: "blue", items: ["439 年统一北方", "494 年孝文帝迁都洛阳"] },
+      { title: "分裂", tone: "amber", items: ["东魏、西魏"] },
+      { title: "取代", tone: "green", items: ["东魏 → 北齐", "西魏 → 北周"] },
+      { title: "统一", tone: "red", items: ["577 年北周灭北齐", "北方重归统一", "为隋朝统一奠定基础"] },
+    ],
+  },
+};
+
+export const TREE_SCIENCE: MeasureTreeScene = {
+  type: "measureTree",
+  props: {
+    root: "科技",
+    subtitle: "农学 · 数学 · 地理",
+    branches: [
+      {
+        title: "贾思勰",
+        tone: "green",
+        items: ["北朝", "《齐民要术》", "我国现存最早的一部完整农书"],
+      },
+      {
+        title: "祖冲之",
+        tone: "blue",
+        items: ["南朝宋齐之间", "圆周率精确到小数点后第七位", "《缀术》", "《大明历》"],
+      },
+      {
+        title: "郦道元",
+        tone: "amber",
+        items: ["北魏", "《水经注》", "综合性地理学著作"],
+      },
+    ],
+  },
+};
+
+export const TREE_ART: MeasureTreeScene = {
+  type: "measureTree",
+  props: {
+    root: "文化",
+    subtitle: "书法 · 绘画 · 石窟",
+    branches: [
+      {
+        title: "书法",
+        tone: "blue",
+        items: ["钟繇、胡昭（曹魏）", "王羲之（东晋）", "《兰亭集序》", "“书圣”"],
+      },
+      {
+        title: "绘画",
+        tone: "green",
+        items: ["顾恺之（东晋）", "《女史箴图》", "《洛神赋图》"],
+      },
+      {
+        title: "石窟",
+        tone: "amber",
+        items: ["云冈石窟（山西大同）", "龙门石窟（河南洛阳）"],
+      },
+      {
+        title: "文学",
+        tone: "red",
+        items: ["曹操父子", "陶渊明田园诗", "北朝民歌豪迈，南朝民歌细腻"],
+      },
+    ],
+  },
+};
+
 export const DEFAULT_SCENE_BY_LESSON: Record<string, HistoryScene> = {
   l1: TL_U1_YUANMOU,
   l2: TL_U1_AGRICULTURE,
@@ -905,6 +1277,12 @@ export const DEFAULT_SCENE_BY_LESSON: Record<string, HistoryScene> = {
   l7: TREE_LAOZI_KONGZI,
   l8: TREE_ORACLE_BRONZE,
   "u2-review": TL_U2_UNIT,
+  l16: TL_U4_GUANDU,
+  l17: TREE_WEST_JIN,
+  l18: TL_U4_DONGJIN,
+  l19: TREE_XIAOWEN,
+  l20: TREE_SCIENCE,
+  "u4-review": TL_U4_UNIT,
   l9: TL_QIN221,
   l10: TL_UPRISING,
   l11: TL_HAN202,

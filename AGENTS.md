@@ -16,7 +16,7 @@
 ## 1. 这个仓库是什么
 
 《带孝子爱学习》——面向七年级上学期的**纯前端、离线优先**复习工具。
-目前地理已上线；历史第 1–3 单元已完成本地构建，生物待开发。
+目前地理已上线；历史全册四单元已完成本地构建，生物待开发。
 
 - 无后端、无账号、无埋点
 - 每个学科构建成**单个 HTML 文件**，双击可用
@@ -118,7 +118,7 @@ npm run release:geo
 | `packages/core/src/{types,storage,wrongbook}.ts` | 类型、存储、错题本引擎 |
 | `apps/geo/src/geo.css` | 地理场景样式 |
 | `apps/history/src/App.tsx` | 历史应用：状态、场景切换、页面组合（外壳用 core） |
-| `apps/history/src/content/` | 历史第 1–3 单元讲解（unit1 / unit2 / unit3） |
+| `apps/history/src/content/` | 历史第 1–4 单元讲解（unit1 / unit2 / unit3 / unit4） |
 | `apps/history/src/quiz/` | 历史固定题库 + 出题器 |
 | `apps/history/src/scenes/` | 时间轴 / 措施树 / 丝路路线 |
 | `apps/history/SOURCES.md` | 史实来源与核对记录 |

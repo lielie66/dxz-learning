@@ -10,7 +10,7 @@
 
 [English](README.en.md)
 
-> 历史学科已加入：`apps/history`（统编版七上第 1–3 单元 v0.2），构建产物 `docs/history/index.html`，说明见 [apps/history/README.md](apps/history/README.md)。
+> 历史学科已加入：`apps/history`（统编版七上全册四单元 v0.3），构建产物 `docs/history/index.html`，说明见 [apps/history/README.md](apps/history/README.md)。
 
 ## 背景
 

@@ -12,8 +12,8 @@
 - **Phase 2 已完成（2a + 2b）**：`@dxz/core` 抽出外壳 UI、练习会话（`useQuizSession`）、错题本状态（`useWrongBook`）、洗牌/去重、通用 CSS；`@dxz/content` 建好 schema + 校验。
 - 地理仍可构建、可运行；构建产物在 `docs/geo/index.html`。
 - 根路径 `docs/index.html` 是**学科落地页**，地理入口 `/geo/`；历史入口 `/history/`（部署后可用）。
-- 历史已基于 `@dxz/core` 完成第 1–3 单元；生物可以照同样方式接入，只需提供 manifest / lessons / quiz / scenes。
-- **历史第 1–3 单元已完成本地 v0.2**：`apps/history` 建好，1–15 课 + 3 个单元总结，70 道题，时间轴 / 措施树 / 丝路示意 3 个 scene；构建产物 `docs/history/index.html`。**尚未部署上线。**
+- 历史已基于 `@dxz/core` 完成第 1–4 单元（全册）；生物可以照同样方式接入，只需提供 manifest / lessons / quiz / scenes。
+- **历史全册四单元已完成本地 v0.3**：`apps/history` 建好，1–20 课 + 4 个单元总结，97 道题，时间轴 / 措施树 / 丝路示意 3 个 scene；构建产物 `docs/history/index.html`。**尚未部署上线。**
 - 线上 `https://dxz.flowzen.cn/` 仍是“落地页 + `/geo/`”结构（2026-11-23 部署）；落地页源已加历史入口，待下次部署。
 
 ---
@@ -47,7 +47,7 @@ EdgeOne：
 dxz-learning/
 ├── apps/
 │   ├── geo/                  @dxz/geo
-│   └── history/              @dxz/history（第 1–3 单元 v0.2）
+│   └── history/              @dxz/history（全册四单元 v0.3）
 ├── packages/core/            @dxz/core（类型 / 存储 / 错题本）
 ├── packages/content/         @dxz/content（schema / 校验）
 ├── site/index.html           落地页源
@@ -88,7 +88,7 @@ npm run release:geo
 7. **Phase 2a**：抽出 `AppShell` / `Tabs` / `LessonChips` / `LessonHead` / `StepCard` / `StepNav` / `StartScreen` / `QuizHeader` / `Feedback` / `ChoiceQuestion` / `WrongBookPanel` 到 `@dxz/core`，地理改为组合这些组件；外壳 CSS 移到 `packages/core/src/ui.css`。
 8. **Phase 2b**：抽出 `useQuizSession`（练习历史 / 选择 / 下一题 / 错题重练）、`useWrongBook`（错题本状态 + 旧键迁移）、`shuffle` / `createShuffleBag` / `createRecentTracker`；CSS 拆成 `packages/core/src/ui.css` + `apps/geo/src/geo.css`。
 9. **历史 app 脚手架**：新增 `apps/history`，复用 `@dxz/core` 的 `AppShell` / `Tabs` / `Lesson*` / `StartScreen` / `ChoiceQuestion` / `WrongBookPanel` / `useQuizSession` / `useWrongBook`；不改 core。
-10. **历史第 1–3 单元 v0.2**：统编版 2024 修订版七上第 1–15 课 + 3 个单元总结，40 个讲解步骤、70 道单选；按老师复习清单（1–10 课 + 11–15 课）加权。
+10. **历史全册四单元 v0.3**：统编版 2024 修订版七上第 1–20 课 + 4 个单元总结，53 个讲解步骤、97 道单选；按老师复习清单（1–10 课 + 11–15 课）加权，16–20 课以教材为主。
 11. **历史 scene**：`timeline`（竖向时间轴 + 世纪换算）、`measureTree`（措施树 + 遮住自测）、`routeMap`（陆上/海上丝路示意）。
 12. **构建与入口**：根 `package.json` 加 `dev:history` / `build:history` / `preview:history`，`npm run build` 同时构建地理+历史；落地页历史卡片改为“已构建 / 待部署”（部署后改“已上线”）；核对记录在 `apps/history/SOURCES.md`。
 
@@ -110,18 +110,20 @@ npm run release:geo
 ### P1 · 历史
 
 - [x] 确认教材版本：统编版（2024 年修订版）七上；印次待补
-- [x] 确认范围：期末考全册；老师先发了 11–15 课清单，后续材料再补
+- [x] 确认范围：期末考全册；老师已发 1–10 课、11–15 课清单，16–20 课待补
 - [ ] 考试日期 / 题型分值待学校通知（`manifest.examDate` 暂空）
 - [x] `apps/history` 脚手架（复用 `@dxz/core`）
-- [x] 第 1 单元（史前时期：1–3 课 + 总结）v0.2
-- [x] 第 2 单元（夏商周：4–8 课 + 总结）v0.2
-- [x] 第 3 单元（秦汉：9–15 课 + 总结）v0.2
-- [x] 第 1–3 单元合计：40 步 / 70 题
+- [x] 第 1 单元（史前时期：1–3 课 + 总结）v0.3
+- [x] 第 2 单元（夏商周：4–8 课 + 总结）v0.3
+- [x] 第 3 单元（秦汉：9–15 课 + 总结）v0.3
+- [x] 第 4 单元（三国两晋南北朝：16–20 课 + 总结）v0.3
+- [x] 全册合计：53 步 / 97 题
 - [x] 时间轴 / 措施树 / 丝路路线 scene
 - [x] 针对薄弱点：时间线专项、措施专项、材料专项、易错字专项入口
 - [x] `docs/history/index.html` 构建 + 落地页入口
-- [ ] 第 4 单元（三国两晋南北朝：政权分立、民族交融）
+- [ ] 校方第 16–20 课复习清单（到了以后再加权）
 - [ ] 材料分析 / 简答题型（当前只有单选）
+- [ ] 全册时间线总览（把四个单元串成一条线）
 - [ ] 易错字题库扩展（老师清单已列 30+ 个易错字）
 - [ ] 部署 `docs/history/` 到 EdgeOne / GitHub Pages
 
@@ -150,9 +152,9 @@ npm run release:geo
 | 无自动化测试 | 改 quiz/错题本风险高 | P2 |
 | `ValleyContour` / `Terrain3D` 已不被课程引用 | 死代码，仍进打包 | 确认后删除 |
 | EdgeOne 根目录 `.zip` 404 | 离线包不能当站点静态文件 | 继续放 Release / Gitee raw |
-| 历史缺第 4 单元 | 三国两晋南北朝还没有内容 | 按单元补，教材顺序不变 |
+| 16–20 课暂无校方清单 | 第 4 单元按教材编写，考点权重未校准 | 清单到了以后按点补题 |
 | 历史题库只有单选 | 材料分析 / 简答还不能练 | 下一轮加材料题 scene + 非选择题 |
-| 历史 v0.2 未部署 | 线上 `/history/` 还是 404 | 下次按 `handoff/DEPLOY.md` 上传 `docs/` ZIP |
+| 历史 v0.3 未部署 | 线上 `/history/` 还是 404 | 下次按 `handoff/DEPLOY.md` 上传 `docs/` ZIP |
 
 ---
 
@@ -171,7 +173,7 @@ npm run release:geo
 | 学科 | 负责人 / Session | 状态 | 分支 |
 |---|---|---|---|
 | 地理 | 当前 session | 维护中 | `main` |
-| 历史 | 当前 session | 第 1–3 单元 v0.2 完成，待部署 | `feat/history-unit3` |
+| 历史 | 当前 session | 全册四单元 v0.3 完成，待部署 | `feat/history-unit3` |
 | 生物 | 待认领 | 可开始：内容 + app 脚手架 | `feat/biology-*` |
 | 核心 / Phase 2 | 当前 session | 已完成 | `main` |
 
@@ -192,7 +194,7 @@ npx vite preview --outDir docs
 1. 读 `AGENTS.md` → `SPEC.md` → 本文件 → `handoff/ARCHITECTURE.md`。
 2. 确认学科在 §7 已认领；一个学科一个 owner。
 3. 地理只改 `apps/geo`，历史只改 `apps/history`；共享代码改动先看 `handoff/DECISIONS.md`。
-4. 历史下一步：先补第 4 单元（三国两晋南北朝），再做材料题 / 简答；改完更新本文件 §3 / §4 / §7。
+4. 历史下一步：等校方 16–20 课清单补权重，再做材料题 / 简答与全册时间线；改完更新本文件 §3 / §4 / §7。
 
 ---
 
