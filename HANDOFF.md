@@ -1,6 +1,6 @@
 # HANDOFF · 进度交接
 
-> 更新时间：2026-12-06
+> 更新时间：2026-12-07
 > 交接基线：以 `git log --oneline -1` 为准
 > 读者：下一个接手的 agent / 另一个 session / 另一台电脑
 
@@ -13,8 +13,8 @@
 - 地理仍可构建、可运行；构建产物在 `docs/geo/index.html`。
 - 根路径 `docs/index.html` 是**学科落地页**，地理入口 `/geo/`；历史入口 `/history/`（部署后可用）。
 - 历史已基于 `@dxz/core` 完成第 1–4 单元（全册）；生物可以照同样方式接入，只需提供 manifest / lessons / quiz / scenes。
-- **历史全册四单元已完成本地 v0.3**：`apps/history` 建好，1–20 课 + 4 个单元总结，97 道题，时间轴 / 措施树 / 丝路示意 3 个 scene；构建产物 `docs/history/index.html`。**尚未部署上线。**
-- 线上 `https://dxz.flowzen.cn/` 仍是“落地页 + `/geo/`”结构（2026-11-23 部署）；落地页源已加历史入口，待下次部署。
+- **历史全册四单元已完成 v0.3 并上线**：`apps/history`，1–20 课 + 4 个单元总结，97 道题，时间轴 / 措施树 / 丝路示意 3 个 scene；线上地址 <https://dxz.flowzen.cn/history/>（2026-12-07 部署）。
+- 线上 `https://dxz.flowzen.cn/` 现在是“落地页 + `/geo/` + `/history/`”结构；落地页历史卡片已标记“已上线”。
 
 ---
 
@@ -22,13 +22,13 @@
 
 | 渠道 | 地址 | 状态 |
 |---|---|---|
-| 主站（EdgeOne Pages） | <https://dxz.flowzen.cn/> | 新版：落地页 + `/geo/` |
+| 主站（EdgeOne Pages） | <https://dxz.flowzen.cn/> | 落地页 + `/geo/` + `/history/` |
 | GitHub 仓库 | <https://github.com/lielie66/dxz-learning> | `main` |
 | GitHub Pages | <https://lielie66.github.io/dxz-learning/> | 推送后自动构建 |
 | Gitee 镜像 | <https://gitee.com/acef09/dxz-learning> | 已与 GitHub 同一提交 |
 | Gitee 离线包 | <https://gitee.com/acef09/dxz-learning/raw/main/release/geo-lab-offline.zip> | 415,042 B |
 | GitHub Release | `v0.1.0` → `geo-lab-offline.zip` | 当前版本 |
-| 历史（本地构建） | `docs/history/index.html` | 已构建，待部署 |
+| 历史（EdgeOne） | <https://dxz.flowzen.cn/history/> | 已上线（2026-12-07） |
 
 EdgeOne：
 
@@ -90,7 +90,8 @@ npm run release:geo
 9. **历史 app 脚手架**：新增 `apps/history`，复用 `@dxz/core` 的 `AppShell` / `Tabs` / `Lesson*` / `StartScreen` / `ChoiceQuestion` / `WrongBookPanel` / `useQuizSession` / `useWrongBook`；不改 core。
 10. **历史全册四单元 v0.3**：统编版 2024 修订版七上第 1–20 课 + 4 个单元总结，53 个讲解步骤、97 道单选；按老师复习清单（1–10 课 + 11–15 课）加权，16–20 课以教材为主。
 11. **历史 scene**：`timeline`（竖向时间轴 + 世纪换算）、`measureTree`（措施树 + 遮住自测）、`routeMap`（陆上/海上丝路示意）。
-12. **构建与入口**：根 `package.json` 加 `dev:history` / `build:history` / `preview:history`，`npm run build` 同时构建地理+历史；落地页历史卡片改为“已构建 / 待部署”（部署后改“已上线”）；核对记录在 `apps/history/SOURCES.md`。
+12. **构建与入口**：根 `package.json` 加 `dev:history` / `build:history` / `preview:history`，`npm run build` 同时构建地理+历史；落地页历史卡片已改为“已上线”；核对记录在 `apps/history/SOURCES.md`。
+13. **历史 v0.3 部署**：2026-12-07 上传 `docs/` ZIP 到 EdgeOne；`/`、`/geo/`、`/history/` 均 200；历史单文件 373,042 B。
 
 ---
 
@@ -154,7 +155,7 @@ npm run release:geo
 | EdgeOne 根目录 `.zip` 404 | 离线包不能当站点静态文件 | 继续放 Release / Gitee raw |
 | 16–20 课暂无校方清单 | 第 4 单元按教材编写，考点权重未校准 | 清单到了以后按点补题 |
 | 历史题库只有单选 | 材料分析 / 简答还不能练 | 下一轮加材料题 scene + 非选择题 |
-| 历史 v0.3 未部署 | 线上 `/history/` 还是 404 | 下次按 `handoff/DEPLOY.md` 上传 `docs/` ZIP |
+| GitHub Pages / Gitee 仍是旧版 | 线上主站已更新，但 `main` 还没合并历史分支 | 确认后把 `feat/history-unit3` 合并到 `main` 并推送 |
 
 ---
 
@@ -173,7 +174,7 @@ npm run release:geo
 | 学科 | 负责人 / Session | 状态 | 分支 |
 |---|---|---|---|
 | 地理 | 当前 session | 维护中 | `main` |
-| 历史 | 当前 session | 全册四单元 v0.3 完成，待部署 | `feat/history-unit3` |
+| 历史 | 当前 session | 全册四单元 v0.3 已上线（2026-12-07） | `feat/history-unit3` |
 | 生物 | 待认领 | 可开始：内容 + app 脚手架 | `feat/biology-*` |
 | 核心 / Phase 2 | 当前 session | 已完成 | `main` |
 

@@ -16,13 +16,13 @@
 ## 1. 这个仓库是什么
 
 《带孝子爱学习》——面向七年级上学期的**纯前端、离线优先**复习工具。
-目前地理已上线；历史全册四单元已完成本地构建，生物待开发。
+目前地理、历史全册四单元已上线，生物待开发。
 
 - 无后端、无账号、无埋点
 - 每个学科构建成**单个 HTML 文件**，双击可用
 - 在线版：<https://dxz.flowzen.cn/>（落地页）
   - 地理：<https://dxz.flowzen.cn/geo/>
-  - 历史：本地构建 `docs/history/index.html`（待部署）
+  - 历史：<https://dxz.flowzen.cn/history/>
 - 离线包：GitHub Release `v0.1.0` / Gitee `release/geo-lab-offline.zip`
 
 ## 2. 仓库结构（monorepo · Phase 1 已完成）
